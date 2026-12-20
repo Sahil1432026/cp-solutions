@@ -19,31 +19,9 @@ int main() {
         ll x=v[i].second;
         ll max=(y>x)?y:x;
         ll maxsq=max*max;
-        if(max%2)
-        {
-            x=max-x;
-            while(y)
-            {
-                y--;
-                maxsq--;
-            }
-            while(x){
-                x--;
-                maxsq--;
-            }
-        }
-        else
-        {
-            y=max-y;
-            while(x){
-                x--;
-                maxsq--;
-            }
-            while(y){
-                y--;
-                maxsq--;
-            }
-        }
+        if(max%2) x=max-x;
+        else y=max-y;
+        maxsq-=(x+y);
         maxsq++;
         cout<<maxsq<<'\n';
     }
